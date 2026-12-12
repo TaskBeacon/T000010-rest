@@ -81,8 +81,12 @@ Participants read/listen to instructions and do not provide trial responses duri
 
 - Config path: `timing`.
 - Base profile uses `EC_duration=180` and `EO_duration=180`.
-- Condition instruction screens use `instruction_duration=4.0` in the base profile and short QA/sim durations.
+- Condition instruction screens use `instruction_duration=12.0` in the base profile and short QA/sim durations.
 - QA/sim profiles use short durations for smoke execution.
+
+Each condition instruction runs on a timer. An incidental space press is logged as instruction_incidental_space, cannot skip the prompt and has no score or trigger. An empty prompt response is expected. The recording stops before the passive window. Space continues the initial and final screens after 12 s and 6 s respectively. EC and EO alternate twice, giving 720 s of rest. Short profiles omit voice, run one EC/EO pair and use 1 s rest windows.
+
+The trial export includes subject, run mode, trial and block IDs, condition and nominal rest duration in seconds. Use rest onset and offset markers for segmentation. No accuracy or timeout score applies to passive recording.
 
 ## Outputs
 

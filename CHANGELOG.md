@@ -4,6 +4,8 @@ All notable development changes for T000010-rest are documented here.
 
 ## [Unreleased]
 
+- Allow 12 s for each condition prompt, stop narration before rest and use timed displays with unconditional marker pairs. Include trial identities, flag incidental space presses during instructions and standardize the simulation trace file.
+
 ### Fixed
 - Replaced mojibake in task plot YAML/JSON rest-flow summaries and notes with readable EC/EO descriptions.
 

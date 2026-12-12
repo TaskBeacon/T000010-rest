@@ -61,12 +61,13 @@ def run(options: TaskRunOptions):
         if options.mode in ("qa", "sim") and output_dir is not None:
             settings.save_path = str(output_dir)
         settings.add_subinfo(subject_data)
+        settings.run_mode = options.mode
 
-        if options.mode == "qa" and output_dir is not None:
+        if options.mode in ("qa", "sim") and output_dir is not None:
             output_dir.mkdir(parents=True, exist_ok=True)
-            settings.res_file = str(output_dir / "qa_trace.csv")
-            settings.log_file = str(output_dir / "qa_psychopy.log")
-            settings.json_file = str(output_dir / "qa_settings.json")
+            settings.res_file = str(output_dir / f"{options.mode}_trace.csv")
+            settings.log_file = str(output_dir / f"{options.mode}_psychopy.log")
+            settings.json_file = str(output_dir / f"{options.mode}_settings.json")
 
         settings.triggers = cfg["trigger_config"]
         trigger_runtime = initialize_triggers(mock=True) if options.mode in ("qa", "sim") else initialize_triggers(cfg)
@@ -80,7 +81,7 @@ def run(options: TaskRunOptions):
         instruction = StimUnit("instruction", win, kb, runtime=trigger_runtime).add_stim(stim_bank.get("general_instruction"))
         if bool(getattr(settings, "voice_enabled", True)) and options.mode not in ("qa", "sim"):
             instruction.add_stim(stim_bank.get("general_instruction_voice"))
-        instruction.wait_and_continue()
+        instruction.wait_and_continue(keys=settings.key_list, min_wait=getattr(settings, "intro_min_wait", 0))
 
         if options.mode not in ("qa", "sim"):
             count_down(win, 3)
@@ -111,7 +112,7 @@ def run(options: TaskRunOptions):
         goodbye = StimUnit("block", win, kb, runtime=trigger_runtime).add_stim(stim_bank.get("good_bye"))
         if bool(getattr(settings, "voice_enabled", True)) and options.mode not in ("qa", "sim"):
             goodbye.add_stim(stim_bank.get("good_bye_voice"))
-        goodbye.wait_and_continue(terminate=True)
+        goodbye.wait_and_continue(keys=settings.key_list, min_wait=getattr(settings, "goodbye_min_wait", 0), terminate=True)
 
         trigger_runtime.send(settings.triggers.get("exp_end"))
 

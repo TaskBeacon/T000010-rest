@@ -35,14 +35,14 @@
 1. State name: `block_instruction`
    - Onset trigger: none (instruction screens are not mapped to condition trigger codes).
    - Stimuli shown: `EC_instruction` or `EO_instruction` (plus optional voice prompt).
-   - Valid keys: `task.key_list` (`space`) for continue.
-   - Timeout behavior: waits until continue key press.
+   - Valid keys: space is recorded as incidental and does not advance the condition prompt.
+   - Timeout behavior: advances automatically after 12 s in human mode, without sending response or timeout markers.
    - Next state: `fixation`.
 2. State name: `fixation`
    - Onset trigger: `EC_onset` or `EO_onset`.
    - Stimuli shown: `EC_stim` ("请闭眼") or `EO_stim` (`+`).
    - Valid keys: none (`keys=[]`).
-   - Timeout behavior: runs full configured duration, emits `EC_offset`/`EO_offset` on timeout end.
+   - Timeout behavior: runs full configured duration, emits `EC_offset`/`EO_offset` at the end of the timed display.
    - Next state: trial end.
 
 ## 3. Condition Semantics
@@ -80,7 +80,7 @@ For every screen with multiple simultaneous options/stimuli:
 - Screen name: Not applicable.
 - Stimulus IDs shown together: Single stimulus per frame in trial flow (`*_instruction` then `*_stim`).
 - Layout anchors (`pos`): Instruction text centered; EO fixation cross centered.
-- Size/spacing (`height`, width, wrap): Textbox uses `letterHeight: 0.78`, `size: [20, 5]`; fixation cross uses default text style.
+- Size/spacing (`height`, width, wrap): Textbox uses `letterHeight: 0.78`, `size: [20, 9]`; fixation cross has 0.78 degree height.
 - Readability/overlap checks: Single-element screens avoid overlap risk.
 - Rationale: Resting protocols prioritize minimal visual complexity and clear state instructions.
 

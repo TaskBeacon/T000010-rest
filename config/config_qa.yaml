@@ -41,12 +41,12 @@ subinfo_mapping:
 # === Display / Window =======================================================
 window:
   size:
-    - 1920
-    - 1080
+    - 960
+    - 540
   units: deg
-  screen: 1
+  screen: 0
   bg_color: gray
-  fullscreen: true
+  fullscreen: false
   monitor_width_cm: 60
   monitor_distance_cm: 72
 
@@ -72,11 +72,14 @@ task:
 stimuli:
   EO_stim:
     type: text
+    height: 0.78
     text: "+"
     color: black
 
   EC_stim:
     type: text
+    font: SimHei
+    height: 0.78
     text: 请闭眼
     color: black
 
@@ -97,7 +100,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   EC_instruction:
     type: textbox
@@ -111,7 +114,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   EO_instruction:
     type: textbox
@@ -125,7 +128,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   good_bye:
     type: textbox
@@ -139,7 +142,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
 # === Timing =================================================================
 timing:

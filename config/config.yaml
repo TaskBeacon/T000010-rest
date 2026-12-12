@@ -71,11 +71,14 @@ task:
 stimuli:
   EO_stim:
     type: text
+    height: 0.78
     text: "+"
     color: black
 
   EC_stim:
     type: text
+    font: SimHei
+    height: 0.78
     text: 请闭眼
     color: black
 
@@ -99,7 +102,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   EC_instruction:
     type: textbox
@@ -118,7 +121,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   EO_instruction:
     type: textbox
@@ -137,7 +140,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   good_bye:
     type: textbox
@@ -153,7 +156,7 @@ stimuli:
     units: deg
     size:
       - 20
-      - 5
+      - 9
 
   # Pre-recorded voice prompts.
   general_instruction_voice:
@@ -171,7 +174,9 @@ stimuli:
 
 # === Timing =================================================================
 timing:
-  instruction_duration: 4.0
+  instruction_duration: 12.0
+  intro_min_wait: 12.0
+  goodbye_min_wait: 6.0
   EO_duration: 180
   EC_duration: 180
 
